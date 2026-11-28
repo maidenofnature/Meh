@@ -1,0 +1,85 @@
+{
+  "first_name": "Havva",
+  "last_name": "Motevalian",
+  "professional_title": "Backend & DevOps Engineer",
+  "biography": "I started programming and theatre at sixteen. Painting has been with me for as long as I can remember. I wanted to study pure physics; mathematics and art have remained part of my life.",
+  "work_experience": [
+    {
+      "role": "Backend & DevOps Engineer",
+      "organization": "Hamrah Gold",
+      "period": "Present",
+      "description": "Backend services, infrastructure, performance and observability."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Data Science — studies not completed",
+      "institution": "",
+      "period": ""
+    }
+  ],
+  "skills": [
+    "Python",
+    "Django",
+    "PHP",
+    "Laravel",
+    "Livewire",
+    "Docker",
+    "Nginx",
+    "Redis",
+    "MySQL",
+    "Grafana",
+    "Sentry",
+    "Metabase",
+    "Strapi",
+    "Telegraf",
+    "InfluxDB",
+    "Supervisor",
+    "GitHub",
+    "Linux (Fedora & Ubuntu)",
+    "CI/CD"
+  ],
+  "career_milestones": [],
+  "certifications": [],
+  "projects": [],
+  "interests": [
+    "Theatre acting & directing",
+    "Painting",
+    "Sculpture",
+    "Writing",
+    "Mathematics",
+    "Physics"
+  ],
+  "linkedin_url": "https://www.linkedin.com/in/havva-motevalian-b67588221/",
+  "email": "havvamotevalian@gmail.com",
+  "social_links": [
+    {
+      "label": "GITHUB",
+      "url": "https://github.com/maidenofnature"
+    }
+  ],
+  "other_contact": "",
+  "influences": [
+    {
+      "area": "Theatre",
+      "names": "Amir Reza Koohestani, Dimitris Papadopoulos, Peyman Ghadimi, Reza Servati"
+    },
+    {
+      "area": "Cinema",
+      "names": "Gaspar Noé"
+    },
+    {
+      "area": "Painting",
+      "names": "Claude Monet, Caravaggio, Vincent van Gogh"
+    },
+    {
+      "area": "Literature",
+      "names": "Carlos Fuentes, Ernesto Sabato"
+    },
+    {
+      "area": "Philosophy",
+      "names": "Socrates"
+    }
+  ],
+  "portrait": "images/havva-seth.jpeg"
+}

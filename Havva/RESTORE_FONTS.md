@@ -1,0 +1,1 @@
+Copy the two original font files from your original Havva-personalized.zip into static/fonts/ before running this revision. The CSS also includes system font fallbacks. The original font license notices are retained.

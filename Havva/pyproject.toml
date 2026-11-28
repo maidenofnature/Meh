@@ -1,0 +1,14 @@
+[project]
+name = "havva"
+version = "0.1.0"
+description = "HAVVA — Beyond Form, an interactive Flask and WebGL portfolio"
+readme = "README.md"
+authors = [
+    { name = "mojan", email = "havvamotevalian@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = ["Flask==3.1.0"]
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
