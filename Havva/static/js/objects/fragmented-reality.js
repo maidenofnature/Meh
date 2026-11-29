@@ -11,7 +11,7 @@ export function createFragments(quality){
   }
   geometry.setAttribute('aCenter',new THREE.Float32BufferAttribute(centers,3));geometry.setAttribute('aDirection',new THREE.Float32BufferAttribute(directions,3));geometry.setAttribute('aSeed',new THREE.Float32BufferAttribute(seeds,1));
   const uniforms={uExplode:{value:0},uTime:{value:0}};
-  const material=new THREE.MeshPhysicalMaterial({color:0xbba6dc,metalness:.28,roughness:.09,transmission:.6,thickness:.16,iridescence:1,side:THREE.DoubleSide,transparent:true,envMapIntensity:2,clearcoat:1,dispersion:.055});
+  const material=new THREE.MeshPhysicalMaterial({color:0xbba6dc,metalness:.28,roughness:.09,transmission:.6,thickness:.16,iridescence:1,side:THREE.DoubleSide,transparent:true,depthWrite:false,envMapIntensity:2,clearcoat:1,dispersion:.055});
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,uniforms);
     shader.vertexShader=`attribute vec3 aCenter;attribute vec3 aDirection;attribute float aSeed;uniform float uExplode;uniform float uTime;\n${shader.vertexShader}`.replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -20,8 +20,11 @@ export function createFragments(quality){
     mat2 spin=mat2(cos(angle),-sin(angle),sin(angle),cos(angle));
     local.xy=spin*local.xy;
     transformed=aCenter+local*(1.-uExplode*.12)+aDirection*uExplode*(.5+aSeed*.65);
-    transformed.y+=sin(uTime*.35+aSeed*12.)*.035*uExplode;`);
+    transformed.y+=sin(uTime*.35+aSeed*12.)*.025*uExplode;`).replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+    float normalAngle=uExplode*(aSeed-.5)*2.;
+    mat2 normalSpin=mat2(cos(normalAngle),-sin(normalAngle),sin(normalAngle),cos(normalAngle));
+    objectNormal.xy=normalSpin*objectNormal.xy;`);
   };
-  const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;
-  return {group:mesh,update(time,weight,phase){mesh.visible=weight>.005;material.opacity=weight;uniforms.uTime.value=time;uniforms.uExplode.value=Math.sin(phase*Math.PI)*.8;mesh.rotation.set(.2,time*.045,.15);}};
+  const mesh=new THREE.Mesh(geometry,material);mesh.renderOrder=40;mesh.frustumCulled=false;
+  return {group:mesh,update(time,weight,phase){mesh.visible=weight>.0001;material.opacity=weight;uniforms.uTime.value=time;uniforms.uExplode.value=Math.sin(phase*Math.PI)*.55;mesh.rotation.set(.2,time*.045,.15);}};
 }

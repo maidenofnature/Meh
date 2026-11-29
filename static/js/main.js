@@ -16,12 +16,12 @@ async function smoothScroll(){
   }catch(error){console.warn('Smooth scrolling unavailable; native scrolling remains active.',error);}finally{scrollLoading=false;}
 }
 
-initInteractions({getLenis:()=>lenis,onMotionChange(value){paused=value;scene?.setPaused(value);if(value){lenis?.destroy();lenis=null;revertAnimations();}else if(!reducedMotion&&!lenis)smoothScroll();},reducedMotion});
+initInteractions({getLenis:()=>lenis,onMotionChange(value){paused=value;scene?.setReducedMotion(matchMedia('(prefers-reduced-motion:reduce)').matches);scene?.setPaused(value);if(value){lenis?.destroy();lenis=null;revertAnimations();}else if(!reducedMotion&&!lenis)smoothScroll();},reducedMotion});
 
 async function start(){
   try{
     const {createScene}=await import('./scene.js');
-    scene=createScene(document.querySelector('#scene'),{reducedMotion:paused});
+    scene=await createScene(document.querySelector('#scene'),{reducedMotion});scene.setPaused(paused);
   }catch(error){document.body.classList.add('webgl-unavailable');console.warn('The interactive artwork is unavailable. The accessible portfolio and CSS artwork remain available.',error);}
   document.querySelector('.loader').classList.add('done');
   if(!paused)revertAnimations=initAnimations({reducedMotion:false});
@@ -30,4 +30,4 @@ async function start(){
 // Leave the loader even if a browser takes unusually long to initialize WebGL.
 setTimeout(()=>document.querySelector('.loader').classList.add('done'),3800);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-window.addEventListener('pagehide',()=>{scene?.dispose();lenis?.destroy();});
+window.addEventListener('pagehide',event=>{if(!event.persisted){scene?.dispose();lenis?.destroy();}});

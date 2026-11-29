@@ -103,3 +103,16 @@ Pinned frontend libraries: Three.js **0.170.0**, GSAP / ScrollTrigger **3.12.5**
 ## Editorial refinement
 
 This revision preserves the supplied profile data and six artistic states. It introduces a violet studio-lighting system, an irregular liquid core instead of a torus knot, smoother orb fades, a more prominent portrait and an editorial interlude. Artistic influences remain visible when projects are added. JavaScript syntax was checked; Flask/browser integration could not be tested in the editing environment because Flask dependencies were unavailable.
+
+
+## Navigation and transformation refinement
+
+The Swiss navigation uses larger labels and an accessible overlay through tablet sizes. The middle journey chapter has a pale lavender ground with dark type; the fixed navigation adapts to that chapter. Personal profile content is unchanged.
+
+Shape handoffs share a frame-independent controller with a minimum transition budget of about 2.4 seconds. This changes the sculpture timing, not the Lenis scroll speed. Closed chrome and membrane surfaces share a topology; glass ribbons use a separate, non-overlapping surface transition. Materials are warmed before rendering to avoid first-use shader compilation in the middle of a transformation. Large anchor jumps dissolve to their destination. Reduced-motion preferences bypass timed shape transitions.
+
+Optional regression checks (Node 22+):
+
+```sh
+node --test tests/transitions.test.mjs
+```
